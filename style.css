@@ -32,3 +32,6 @@
   .doc h2 { margin-top: 8px; }
   .doc p, .doc li { color: var(--muted); }
   .doc section p + p { margin-top: 12px; }
+  .player { position: relative; display: block; aspect-ratio: 16 / 9; } .player iframe, .player img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .player span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 26px; background: var(--amber); color: var(--white); font-size: 1.6rem; border-radius: 12px; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .timeline a { color: var(--white); font-weight: 500; }

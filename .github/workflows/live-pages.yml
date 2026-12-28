@@ -1,0 +1,24 @@
+name: Live pages
+# Eli 2026-12-28: a page for every live, with its player and timeline, kept up to date from the channel's public feed
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/live_pages.py]
+permissions:
+  contents: write
+concurrency: live-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/live_pages.py --test && python3 scripts/live_pages.py
+      - run: |
+          git add live live.html sitemap.xml
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Live pages"
+          git pull -q --rebase && git push -q
